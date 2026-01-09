@@ -1,0 +1,900 @@
+/* ========================================
+   CAREGIVER WEBSITE - MAIN STYLESHEET
+   Complete CSS with animations and comments
+   ======================================== */
+
+/* ==================== 
+   1. ROOT VARIABLES 
+   ==================== */
+:root {
+  /* Primary color palette - Calming teal tones for trust and professionalism */
+  --primary: #2c7a7b;
+  --secondary: #38b2ac;
+  
+  /* Accent color - Warm orange for calls-to-action and highlights */
+  --accent: #f6ad55;
+  
+  /* Neutral colors - For text and backgrounds */
+  --dark: #2d3748;
+  --light: #edf2f7;
+  
+  /* Animation timing - Consistent across all transitions */
+  --transition-speed: 0.3s;
+  --hover-lift: -10px;
+}
+
+/* ==================== 
+   2. GLOBAL STYLES 
+   ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Smooth scroll with offset for fixed navbar */
+html {
+  scroll-padding-top: 80px;
+}
+
+.logo_span {
+  color: var(--accent);
+}
+
+/* ==================== 
+   3. NAVIGATION STYLES 
+   ==================== */
+/* Navbar container with smooth transitions */
+.navbar {
+  transition: all var(--transition-speed);
+  backdrop-filter: blur(10px);
+}
+
+/* Brand logo styling */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary) !important;
+  transition: transform var(--transition-speed);
+}
+
+/* Brand hover effect - slight scale up */
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+/* Brand icon pulse animation */
+.brand-icon {
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Navigation links with underline effect */
+.nav-link {
+  font-weight: 500;
+  transition: all var(--transition-speed);
+  position: relative;
+  padding: 0.5rem 1rem;
+}
+
+/* Animated underline on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: all var(--transition-speed);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 80%;
+}
+
+.nav-link:hover {
+  color: var(--secondary) !important;
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  color: var(--secondary) !important;
+}
+
+/* Navbar slide-down animation on page load */
+.animate-slide {
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile navbar toggler */
+.navbar-toggler {
+  border: none;
+  transition: transform var(--transition-speed);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+
+/* ==================== 
+   4. BUTTON STYLES 
+   ==================== */
+/* Primary button - Main CTA buttons */
+.btn-primary {
+  background: var(--primary);
+  border: none;
+  transition: all var(--transition-speed);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Button shine effect on hover */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+  z-index: -1;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(44, 122, 123, 0.3);
+}
+
+/* Accent button - Secondary CTAs */
+.btn-accent {
+  background: var(--accent);
+  border: none;
+  color: white;
+  transition: all var(--transition-speed);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-accent::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-accent:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-accent:hover {
+  background: #ed8936;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(246, 173, 85, 0.3);
+}
+
+/* Outline button styles */
+.btn-outline-primary {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  transition: all var(--transition-speed);
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+
+.bg-primary {
+  background: var(--primary) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+/* ==================== 
+   5. HERO SECTION 
+   ==================== */
+/* Hero section with gradient background */
+.hero-section {
+  background: linear-gradient(135deg, #2c7a7b 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+  color: white;
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background particles */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Hero text fade-in animation */
+.hero-section h1,
+.hero-section p,
+.hero-section .btn {
+  animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.hero-section h1 { animation-delay: 0.2s; }
+.hero-section p { animation-delay: 0.4s; }
+.hero-section .btn { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 
+   6. CARD STYLES 
+   ==================== */
+/* Feature cards with hover effects */
+.feature-card {
+  transition: all var(--transition-speed);
+  border: none;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card shine effect on hover */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1));
+  transition: top 0.5s;
+}
+
+.feature-card:hover::before {
+  top: 0;
+}
+
+.feature-card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Service cards - specific styling */
+.service-card {
+  transition: all var(--transition-speed);
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Blog cards with image zoom */
+.blog-card {
+  transition: all var(--transition-speed);
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.blog-card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.blog-card img {
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.blog-card:hover img {
+  transform: scale(1.15);
+}
+
+/* Contact cards */
+.contact-card {
+  transition: all var(--transition-speed);
+  border: none;
+  border-radius: 15px;
+}
+
+.contact-card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Process cards with top border animation */
+.process-card {
+  transition: all var(--transition-speed);
+  position: relative;
+}
+
+.process-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 15px 15px 0 0;
+  transform: scaleX(0);
+  transition: transform var(--transition-speed);
+}
+
+.process-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ==================== 
+   7. ICON BOXES 
+   ==================== */
+/* Icon box - used in feature sections */
+.icon-box {
+  width: 70px;
+  height: 70px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  transition: all var(--transition-speed);
+}
+
+.feature-card:hover .icon-box {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Service icon - larger size */
+.service-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-speed);
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.15) rotate(10deg);
+}
+
+/* Value icon - for mission/vision cards */
+.value-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  transition: all var(--transition-speed);
+}
+
+/* Contact icon - circular style */
+.contact-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+  transition: all var(--transition-speed);
+}
+
+.contact-card:hover .contact-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* ==================== 
+   8. SECTION TITLES 
+   ==================== */
+/* Section title with underline accent */
+.section-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Animated underline */
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: expandWidth 0.8s ease-out;
+}
+
+@keyframes expandWidth {
+  from { width: 0; }
+  to { width: 60px; }
+}
+
+/* ==================== 
+   9. PAGE HEADER 
+   ==================== */
+/* Page header for internal pages */
+.page-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Rotating gradient background */
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 
+   10. IMAGE EFFECTS 
+   ==================== */
+/* Hover scale effect for images */
+.img-hover {
+  transition: transform 0.5s ease;
+  border-radius: 15px;
+}
+
+.img-hover:hover {
+  transform: scale(1.08);
+}
+
+/* ==================== 
+   11. BACKGROUND COLORS 
+   ==================== */
+/* Light background variations for sections */
+.bg-primary-light {
+  background: rgba(44, 122, 123, 0.1);
+}
+
+.bg-secondary-light {
+  background: rgba(56, 178, 172, 0.1);
+}
+
+.bg-accent-light {
+  background: rgba(246, 173, 85, 0.1);
+}
+
+.bg-danger-light {
+  background: rgba(220, 53, 69, 0.1);
+}
+
+.bg-success-light {
+  background: rgba(25, 135, 84, 0.1);
+}
+
+.bg-info-light {
+  background: rgba(13, 202, 240, 0.1);
+}
+
+/* ==================== 
+   12. FOOTER STYLES 
+   ==================== */
+/* Footer container */
+footer {
+  background: var(--dark);
+  color: white;
+}
+
+/* Footer links */
+footer a {
+  color: #cbd5e0;
+  text-decoration: none;
+  transition: all var(--transition-speed);
+  display: inline-block;
+}
+
+/* Footer link hover with arrow animation */
+footer a:hover {
+  color: var(--secondary);
+  transform: translateX(5px);
+}
+
+/* Footer list items fade-in animation */
+footer ul li {
+  animation: fadeIn 0.6s ease-out backwards;
+}
+
+footer ul li:nth-child(1) { animation-delay: 0.1s; }
+footer ul li:nth-child(2) { animation-delay: 0.2s; }
+footer ul li:nth-child(3) { animation-delay: 0.3s; }
+footer ul li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 
+   13. BLOG ELEMENTS 
+   ==================== */
+/* Blog badge styling */
+.blog-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Read more link with arrow */
+.read-more {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all var(--transition-speed);
+  position: relative;
+}
+
+.read-more::after {
+  content: '→';
+  margin-left: 5px;
+  transition: margin-left var(--transition-speed);
+}
+
+.read-more:hover {
+  color: var(--secondary);
+}
+
+.read-more:hover::after {
+  margin-left: 10px;
+}
+
+/* ==================== 
+   14. PAGINATION 
+   ==================== */
+/* Pagination links */
+.pagination .page-link {
+  color: var(--primary);
+  /* color: #fff; */
+  border: 1px solid #dee2e6;
+  transition: all var(--transition-speed);
+}
+
+.pagination .page-link:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* ==================== 
+   15. FORM ELEMENTS 
+   ==================== */
+/* Form inputs focus effect */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.25rem rgba(44, 122, 123, 0.25);
+}
+
+/* Form input animation on focus */
+.form-control,
+.form-select {
+  transition: all var(--transition-speed);
+}
+
+.form-control:focus,
+.form-select:focus {
+  transform: scale(1.02);
+}
+
+/* ==================== 
+   16. FEATURE LISTS 
+   ==================== */
+/* Feature list items */
+.feature-list {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: all var(--transition-speed);
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+.feature-list li:hover {
+  padding-left: 10px;
+  color: var(--primary);
+}
+
+/* ==================== 
+   17. ACCORDION STYLES 
+   ==================== */
+/* Accordion button hover effect */
+.accordion-button:not(.collapsed) {
+  background-color: var(--primary);
+  color: white;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+/* ==================== 
+   18. LOADING ANIMATIONS 
+   ==================== */
+/* Fade in animation for sections */
+.fade-in {
+  animation: fadeIn 0.8s ease-out backwards;
+}
+
+.fade-up {
+  animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.fade-down {
+  animation: fadeInDown 0.8s ease-out backwards;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-left {
+  animation: fadeInLeft 0.8s ease-out backwards;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-right {
+  animation: fadeInRight 0.8s ease-out backwards;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Staggered animation delays */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+/* ==================== 
+   19. UTILITY CLASSES 
+   ==================== */
+/* Hover lift effect */
+.hover-lift {
+  transition: transform var(--transition-speed);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Shadow on hover */
+.hover-shadow {
+  transition: box-shadow var(--transition-speed);
+}
+
+.hover-shadow:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== 
+   20. BOOKING BUTTON 
+   ==================== */
+/* Special styling for booking button in navbar */
+.booking_btn .btn-accent {
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+}
+
+/* ==================== 
+   21. SCROLL ANIMATIONS 
+   ==================== */
+/* Smooth reveal on scroll (works with Intersection Observer) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* :root {
+  --primary: #2c7a7b;
+  --secondary: #38b2ac;
+  --accent: #f6ad55;
+  --dark: #2d3748;
+  --light: #edf2f7;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--dark);
+}
+
+.navbar {
+  transition: all 0.3s;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--secondary) !important;
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  color: var(--secondary) !important;
+}
+
+
+
+footer {
+  background: var(--dark);
+  color: white;
+}
+
+footer a {
+  color: #cbd5e0;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+footer a:hover {
+  color: var(--secondary);
+} */

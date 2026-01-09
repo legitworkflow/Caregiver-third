@@ -1,0 +1,503 @@
+/* ========================================
+   CAREGIVER WEBSITE - RESPONSIVE STYLES
+   Media queries for all screen sizes
+   ======================================== */
+
+/* ==================== 
+   EXTRA LARGE SCREENS (1400px and up)
+   Desktop monitors and large displays
+   ==================== */
+@media (min-width: 1400px) {
+  /* Increase container padding on very large screens */
+  .container-lg,
+  .container {
+    max-width: 1320px;
+  }
+  
+  /* Larger hero text on big screens */
+  .hero-section h1 {
+    font-size: 3.5rem;
+  }
+}
+
+/* ==================== 
+   LARGE SCREENS (992px to 1199px)
+   Standard desktop and laptop screens
+   ==================== */
+@media (max-width: 1199px) {
+  /* Adjust hero section padding */
+  .hero-section {
+    padding: 80px 0;
+  }
+  
+  /* Reduce heading sizes slightly */
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ==================== 
+   MEDIUM SCREENS (768px to 991px)
+   Tablets in landscape and small desktops
+   ==================== */
+@media (max-width: 991px) {
+  /* Hide booking button in navbar on medium screens */
+  .booking_btn {
+    display: none;
+  }
+  
+  /* Adjust hero section */
+  .hero-section {
+    padding: 60px 0;
+  }
+  
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+  
+  /* Stack footer columns earlier */
+  footer .col-lg-2,
+  footer .col-lg-3 {
+    margin-bottom: 2rem;
+  }
+  
+  /* Reduce icon sizes */
+  .icon-box,
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .service-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+}
+
+/* ==================== 
+   SMALL SCREENS (576px to 767px)
+   Tablets in portrait and large phones
+   ==================== */
+@media (max-width: 767px) {
+  /* Further reduce hero section */
+  .hero-section {
+    padding: 50px 0;
+  }
+  
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-section .lead {
+    font-size: 1rem;
+  }
+  
+  /* Adjust page header */
+  .page-header {
+    padding: 60px 0;
+  }
+  
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  
+  /* Stack blog cards and service cards */
+  .blog-card,
+  .service-card,
+  .feature-card {
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Adjust button sizes */
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  /* Newsletter form - full width buttons */
+  .newsletter-form .btn {
+    width: 100%;
+  }
+  
+  /* Contact form - full width inputs */
+  .contact-form .col-md-6 {
+    width: 100%;
+  }
+  
+  /* Reduce section padding */
+  section {
+    padding: 3rem 0 !important;
+  }
+  
+  /* Adjust footer */
+  footer {
+    text-align: center;
+  }
+  
+  footer .d-flex {
+    justify-content: center;
+  }
+}
+
+/* ==================== 
+   EXTRA SMALL SCREENS (up to 575px)
+   Mobile phones and small devices
+   ==================== */
+@media (max-width: 575px) {
+  /* Mobile navbar - make it slide in from left */
+  .navbar-collapse {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: white;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Mobile nav links - slide in animation */
+  .nav-item {
+    animation: slideInLeft 0.3s ease-out backwards;
+  }
+  
+  .nav-item:nth-child(1) { animation-delay: 0.1s; }
+  .nav-item:nth-child(2) { animation-delay: 0.15s; }
+  .nav-item:nth-child(3) { animation-delay: 0.2s; }
+  .nav-item:nth-child(4) { animation-delay: 0.25s; }
+  .nav-item:nth-child(5) { animation-delay: 0.3s; }
+  .nav-item:nth-child(6) { animation-delay: 0.35s; }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Mobile nav link styling */
+  .nav-link {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    background: var(--light);
+    transition: all 0.3s;
+  }
+  
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--primary);
+    color: white !important;
+  }
+  
+  /* Remove underline effect on mobile */
+  .nav-link::after {
+    display: none;
+  }
+  
+  /* Hero section mobile adjustments */
+  .hero-section {
+    padding: 40px 0;
+  }
+  
+  .hero-section h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-section .lead {
+    font-size: 0.95rem;
+  }
+  
+  /* Stack buttons vertically on mobile */
+  .hero-section .d-flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .hero-section .btn {
+    width: 100%;
+  }
+  
+  /* Page header mobile */
+  .page-header {
+    padding: 40px 0;
+  }
+  
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  /* Section title adjustments */
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  /* Card adjustments */
+  .feature-card,
+  .service-card,
+  .blog-card {
+    margin-bottom: 1rem;
+  }
+  
+  /* Reduce hover lift on mobile (touch devices) */
+  .feature-card:hover,
+  .service-card:hover,
+  .blog-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Icon sizes - smaller on mobile */
+  .icon-box {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+  
+  .contact-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 1.75rem;
+  }
+  
+  .value-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  /* Blog card images - adjust height */
+  .blog-card img {
+    height: 200px;
+  }
+  
+  /* Statistics display - stack on mobile */
+  .hero-section .d-flex.gap-3 {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* About page image grid */
+  .about-images .row {
+    margin: 0;
+  }
+  
+  .about-images .col-6 {
+    padding: 0.25rem;
+  }
+  
+  /* Footer - center everything */
+  footer {
+    text-align: center;
+  }
+  
+  footer .d-flex {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  footer .col-lg-2,
+  footer .col-lg-3,
+  footer .col-lg-4 {
+    margin-bottom: 2rem;
+  }
+  
+  /* Newsletter form - stack inputs */
+  .newsletter-form {
+    flex-direction: column;
+  }
+  
+  .newsletter-form input,
+  .newsletter-form button {
+    width: 100%;
+  }
+  
+  /* Contact form adjustments */
+  .contact-form .row {
+    margin: 0;
+  }
+  
+  /* Accordion - smaller text */
+  .accordion-button {
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+  }
+  
+  /* Pagination - smaller on mobile */
+  .pagination .page-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Process cards - reduce padding */
+  .process-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .process-card .display-4 {
+    font-size: 2.5rem;
+  }
+  
+  /* Reduce section padding on mobile */
+  section.py-5 {
+    padding: 2rem 0 !important;
+  }
+  
+  /* Brand logo - smaller on mobile */
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  /* CTA sections - reduce padding */
+  .bg-primary.text-center {
+    padding: 2rem 0;
+  }
+}
+
+/* ==================== 
+   VERY SMALL SCREENS (up to 380px)
+   Small mobile devices
+   ==================== */
+@media (max-width: 380px) {
+  /* Further reduce text sizes */
+  .hero-section h1 {
+    font-size: 1.35rem;
+  }
+  
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.35rem;
+  }
+  
+  /* Reduce button padding */
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Smaller icons */
+  .icon-box,
+  .service-icon,
+  .contact-icon,
+  .value-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.25rem;
+  }
+  
+  /* Tighter spacing */
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+/* ==================== 
+   LANDSCAPE ORIENTATION
+   Mobile devices in landscape mode
+   ==================== */
+@media (max-height: 600px) and (orientation: landscape) {
+  /* Reduce vertical padding */
+  .hero-section,
+  .page-header {
+    padding: 30px 0;
+  }
+  
+  section.py-5 {
+    padding: 2rem 0 !important;
+  }
+  
+  /* Smaller headings in landscape */
+  .hero-section h1 {
+    font-size: 1.5rem;
+  }
+  
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ==================== 
+   PRINT STYLES
+   For printing pages
+   ==================== */
+@media print {
+  /* Hide navigation and footer */
+  .navbar,
+  footer,
+  .newsletter {
+    display: none;
+  }
+  
+  /* Remove shadows and animations */
+  * {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  /* Expand all content */
+  .container {
+    max-width: 100%;
+  }
+  
+  /* Remove page breaks inside elements */
+  h1, h2, h3, h4, h5, h6,
+  .card,
+  .feature-card,
+  .service-card {
+    page-break-inside: avoid;
+  }
+}
+
+
+
+
+
+
+
+/* @media (max-width: 992px) {
+  .booking_btn {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+}
+
+@media (max-width: 576px) {
+  .navbar-collapse {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 110%;
+    padding: 0 9px;
+    border-bottom: 1px solid rgba(0, 0, 0, .2);
+  }
+
+  .nav-link {    
+    z-index: 10;
+    padding: 10px;
+    margin-bottom: 5px;
+    color: #fff;
+    background: #1a2e35 !important;
+    animation: slideInLeft 0.3s ease-out both;
+  }
+
+} */

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - JoeChris Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2c7a7b;
+      --secondary: #38b2ac;
+      --accent: #f6ad55;
+      --dark: #2d3748;
+      --sidebar-width: 250px;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+    }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--dark) 100%);
+      color: white;
+      padding: 1.5rem;
+      overflow-y: auto;
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+    .sidebar-menu a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      display: block;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transform: translateX(5px);
+    }
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.active { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header mb-4 pb-3 border-bottom border-white border-opacity-25">
+      <h4 class="mb-1">🥼 Admin Panel</h4>
+      <small class="opacity-75">JoeChris Care Ltd</small>
+    </div>
+
+    <ul class="sidebar-menu list-unstyled">
+      <li><a href="#" class="active" onclick="showSection('dashboard')">📊 Dashboard</a></li>
+      <li><a href="#" onclick="showSection('blog')">📝 Blog Posts</a></li>
+      <li><a href="#" onclick="showSection('services')">🥼 Services</a></li>
+      <li><a href="#" onclick="showSection('contacts')">📧 Contact Messages</a></li>
+      <li><a href="#" onclick="showSection('newsletter')">📬 Newsletter</a></li>
+      <li><a href="#" onclick="showSection('settings')">⚙️ Settings</a></li>
+    </ul>
+
+    <div class="mt-5 pt-5">
+      <button class="btn btn-danger w-100" onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="section active">
+      <h2 class="mb-4">Dashboard</h2>
+      <div class="row g-3 mb-4" id="statsContainer">
+        <!-- Stats will load here -->
+      </div>
+    </div>
+
+    <!-- Blog Posts Section -->
+    <div id="blog" class="section">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Blog Posts</h2>
+        <button class="btn btn-primary" onclick="showBlogModal()">➕ New Post</button>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive" id="blogTableContainer">
+            <!-- Blog table will load here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="services" class="section">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Services</h2>
+        <button class="btn btn-primary" onclick="showServiceModal()">➕ New Service</button>
+      </div>
+      <div class="row g-3" id="servicesContainer">
+        <!-- Services will load here -->
+      </div>
+    </div>
+
+    <!-- Contacts Section -->
+    <div id="contacts" class="section">
+      <h2 class="mb-4">Contact Messages</h2>
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive" id="contactsTableContainer">
+            <!-- Contacts table will load here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div id="newsletter" class="section">
+      <h2 class="mb-4">Newsletter Subscribers</h2>
+      <div class="card">
+        <div class="card-body">
+          <div class="table-responsive" id="newsletterTableContainer">
+            <!-- Newsletter table will load here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings" class="section">
+      <h2 class="mb-4">Settings</h2>
+      <div class="card">
+        <div class="card-body">
+          <button class="btn btn-warning" onclick="window.open('/admin/', '_blank')">
+            Open Django Admin Panel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Modal -->
+  <div class="modal fade" id="blogModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="blogModalTitle">New Blog Post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="blogForm">
+            <input type="hidden" id="blogId">
+            <div class="mb-3">
+              <label class="form-label">Title *</label>
+              <input type="text" class="form-control" id="blogTitle" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Excerpt *</label>
+              <textarea class="form-control" id="blogExcerpt" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Content *</label>
+              <textarea class="form-control" id="blogContent" rows="6" required></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Category *</label>
+                <select class="form-select" id="blogCategory" required>
+                  <option value="health_tips">Health Tips</option>
+                  <option value="caregiving">Caregiving</option>
+                  <option value="senior_health">Senior Health</option>
+                  <option value="mental_health">Mental Health</option>
+                  <option value="safety">Safety</option>
+                  <option value="exercise">Exercise</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Status *</label>
+                <select class="form-select" id="blogStatus" required>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Tags</label>
+              <input type="text" class="form-control" id="blogTags" placeholder="elderly, care, health">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveBlogPost()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Modal -->
+  <div class="modal fade" id="serviceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="serviceModalTitle">New Service</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="serviceForm">
+            <input type="hidden" id="serviceId">
+            <div class="mb-3">
+              <label class="form-label">Service Name *</label>
+              <input type="text" class="form-control" id="serviceName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Short Description *</label>
+              <textarea class="form-control" id="serviceShortDesc" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Full Description *</label>
+              <textarea class="form-control" id="serviceFullDesc" rows="4" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Features (one per line) *</label>
+              <textarea class="form-control" id="serviceFeatures" rows="4" required
+                placeholder="Feature 1&#10;Feature 2&#10;Feature 3"></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Icon</label>
+                <select class="form-select" id="serviceIcon">
+                  <option value="🥼">🥼 Medical Care</option>
+                  <option value="👴">👴 Senior Care</option>
+                  <option value="🏡">🏡 Home Care</option>
+                  <option value="🚨">🚨 Emergency</option>
+                  <option value="⚕️">⚕️ Medical Checkups</option>
+                  <option value="💊">💊 Therapy</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Status</label>
+                <select class="form-select" id="serviceStatus">
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveService()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response Modal -->
+  <div class="modal fade" id="responseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header" id="responseModalHeader">
+          <h5 class="modal-title" id="responseModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="responseModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

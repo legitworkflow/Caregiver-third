@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Caregiver</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="media_query.css">
+  <!-- <style>
+    
+    
+    .btn-primary { 
+      background: var(--primary); 
+      border: none;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { 
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(44, 122, 123, 0.3);
+    }
+    
+    .btn-accent { 
+      background: var(--accent); 
+      border: none;
+      color: white;
+      transition: all 0.3s;
+    }
+    .btn-accent:hover { 
+      background: #ed8936;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(246, 173, 85, 0.3);
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .contact-card {
+      transition: all 0.3s;
+      border: none;
+      border-radius: 15px;
+    }
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    
+    .contact-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+      transition: all 0.3s;
+    }
+    
+    .contact-card:hover .contact-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(44, 122, 123, 0.25);
+    }
+    
+    .img-hover { transition: all 0.4s; }
+    .img-hover:hover { transform: scale(1.05); }
+    
+    .bg-primary-light { background: rgba(44, 122, 123, 0.1); }
+    .bg-secondary-light { background: rgba(56, 178, 172, 0.1); }
+    .bg-accent-light { background: rgba(246, 173, 85, 0.1); }
+   
+  </style> -->
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="sticky-top shadow-sm animate-slide">
+    <nav class="navbar navbar-expand-sm navbar-white bg-white shadow-sm main_navbar">
+      <div class="container-lg ">
+        <a class="navbar-brand fw-bold fs-2" href="index.html">
+          <span class="brand-icon me-2">🏥</span>Joe<span class="logo_span">Chris</span> Care
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 flex-wrap justify-content-end align-items-cente">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="contact.html">Contact Us</a>
+            </li>
+            <li class="nav-item booking_btn ms-lg-2">
+              <a class="btn  btn-accent text-white px-4" href="contact.html">Book Appointment</a>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="display-4 fw-bold animate__animated animate__fadeInUp">Contact Us</h1>
+      <p class="lead animate__animated animate__fadeInUp" data-wow-delay="0.1s">We're here to help and answer any
+        questions you may have</p>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+
+        <!-- Contact Image -->
+        <div class="col-lg-5 animate__animated animate__fadeInLeft">
+          <img src="https://plus.unsplash.com/premium_photo-1663091795078-99ab67a5d1e6?w=500&h=600&fit=crop"
+            alt="Caregiver" class="img-fluid rounded-4 shadow-lg img-hover">
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7 animate__animated animate__fadeInRight">
+          <div class="card border-0 shadow-lg p-4 p-md-5 rounded-4">
+            <h2 class="section-title mb-4">Send Us a Message</h2>
+            <p class="text-muted mb-4">Fill out the form below and our team will get back to you within 24 hours.</p>
+
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Your Name *</label>
+                  <input type="text" class="form-control form-control-lg" placeholder="full name" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Email Address *</label>
+                  <input type="email" class="form-control form-control-lg" placeholder="name@example.com" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Phone Number *</label>
+                  <input type="tel" class="form-control form-control-lg" placeholder="+1 (555) 123-4567" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Service Needed</label>
+                  <select class="form-select form-select-lg">
+                    <option selected>Choose a service...</option>
+                    <option value="medical">Medical Care</option>
+                    <option value="senior">Senior Care</option>
+                    <option value="home">Home Care</option>
+                    <option value="emergency">Emergency Care</option>
+                    <option value="therapy">Therapy Services</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Message *</label>
+                  <textarea class="form-control form-control-lg" rows="5" placeholder="Tell us about your care needs..."
+                    required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="agreeCheck" required>
+                    <label class="form-check-label text-muted" for="agreeCheck">
+                      I agree to the terms and conditions and privacy policy
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary btn-lg px-5 w-100">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Info Cards -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title d-inline-block">Get In Touch</h2>
+        <p class="text-muted mt-4">Multiple ways to reach us for your convenience</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6 animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+          <div class="card contact-card h-100 p-4 text-center shadow">
+            <div class="contact-icon bg-primary-light text-primary">📍</div>
+            <h5 class="fw-bold mb-3">Visit Our Office</h5>
+            <p class="text-muted mb-2">123 Care Street</p>
+            <p class="text-muted mb-2">Health City, HC 12345</p>
+            <p class="text-muted mb-0">United Kingdom</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+          <div class="card contact-card h-100 p-4 text-center shadow">
+            <div class="contact-icon bg-secondary-light text-info">📞</div>
+            <h5 class="fw-bold mb-3">Call Us Anytime</h5>
+            <p class="text-muted mb-2">Main: +1 (44) 0123 456 3789</p>
+            <p class="text-muted mb-2">Emergency: +1 (44) 0123 456 3790</p>
+            <p class="text-muted mb-0">Mon-Sun: 24/7 Available</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+          <div class="card contact-card h-100 p-4 text-center shadow">
+            <div class="contact-icon bg-accent-light text-warning">✉️</div>
+            <h5 class="fw-bold mb-3">Email Us</h5>
+            <p class="text-muted mb-2">General: info@joechriscare.com</p>
+            <p class="text-muted mb-2">Support: support@joechriscare.com</p>
+            <p class="text-muted mb-0">Response within 24 hours</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title d-inline-block">Frequently Asked Questions</h2>
+        <p class="text-muted mt-4">Quick answers to common questions</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion accordion-flush" id="faqAccordion">
+
+            <div class="accordion-item border rounded-3 mb-3 shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq1">
+                  How do I get started with your services?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Simply contact us through phone, email, or the form above. We'll schedule a free consultation to
+                  discuss your needs and create a personalized care plan.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 mb-3 shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq2">
+                  Are your caregivers licensed and insured?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Yes, all our caregivers are fully licensed, insured, and undergo comprehensive background checks. They
+                  also receive ongoing training to maintain the highest standards of care.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 mb-3 shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq3">
+                  What areas do you serve?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  We serve the greater Health City metropolitan area and surrounding communities. Contact us to confirm
+                  service availability in your specific location.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 mb-3 shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq4">
+                  Do you offer 24/7 care services?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Absolutely! We provide round-the-clock care services, including overnight care, live-in care, and
+                  emergency response services available 24/7.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border rounded-3 shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq5">
+                  How much do your services cost?
+                </button>
+              </h2>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Costs vary based on the type and frequency of care needed. We offer competitive rates and flexible
+                  payment options. Contact us for a personalized quote based on your specific needs.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-5 bg-primary text-white text-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="fw-bold mb-3 animate__animated animate__fadeInUp">Ready to Get Started?</h2>
+          <p class="lead mb-4 animate__animated animate__fadeInUp" data-wow-delay="0.1s">Schedule your free consultation
+            today and discover how we can help.</p>
+          <div class="d-flex justify-content-center gap-3 animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+            <a href="tel:+14401234563789" class="btn btn-light btn-lg px-5">Call Now</a>
+            <a href="#" class="btn btn-outline-light btn-lg px-5">Schedule Online</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3 class="fw-bold mb-2">Stay Updated</h3>
+          <p class="text-muted">Subscribe to our newsletter for caregiving tips and updates.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="row g-2 newsletter-form">
+            <div class="col-md-8">
+              <input type="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+            </div>
+            <div class="col-md-4">
+              <button type="submit" class="btn btn-accent btn-lg w-100">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="fw-bold mb-3">
+            <!-- <span class="fs-3">🏥</span>Caregiver -->
+            <span class="fs-3">🏥</span>Joe<span class="logo_span">Chris</span> Care Ltd
+          </h4>
+          <p class="opacity-75 mb-4">Professional caregiving services dedicated to improving quality of life for seniors
+            and those in need.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" class="btn btn-outline-light btn-sm">Facebook</a>
+            <a href="#" class="btn btn-outline-light btn-sm">Twitter</a>
+            <a href="#" class="btn btn-outline-light btn-sm">LinkedIn</a>
+            <a href="#" class="btn btn-outline-light btn-sm">Instagram</a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#home">Home</a></li>
+            <li class="mb-2"><a href="#services">Services</a></li>
+            <li class="mb-2"><a href="#about">About Us</a></li>
+            <li class="mb-2"><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-4">
+          <h5 class="fw-bold mb-3">Services</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#">Medical Care</a></li>
+            <li class="mb-2"><a href="#">Senior Care</a></li>
+            <li class="mb-2"><a href="#">Home Care</a></li>
+            <li class="mb-2"><a href="#">Therapy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-4">
+          <h5 class="fw-bold mb-3">Support</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#">FAQs</a></li>
+            <li class="mb-2"><a href="#">Privacy Policy</a></li>
+            <li class="mb-2"><a href="#">Terms of Service</a></li>
+            <li class="mb-2"><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4 opacity-25">
+
+      <div class="text-center opacity-75">
+        <p class="mb-0">&copy; 2026 JoeChris Care Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script src="contact-handler.js"></script>
+
+
+  <!-- <script>
+    document.querySelector('form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const formData = {
+        name: document.querySelector('input[type="text"]').value,
+        email: document.querySelector('input[type="email"]').value,
+        phone: document.querySelector('input[type="tel"]').value,
+        service_needed: document.querySelector('select').value,
+        message: document.querySelector('textarea').value
+      };
+
+      try {
+        const response = await fetch(`${API_URL}/contacts/`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert('Thank you! Your message has been sent.');
+          this.reset();
+        }
+      } catch (error) {
+        alert('Error sending message. Please try again.');
+      }
+    });
+  </script> -->
+
+
+</body>
+
+</html>
